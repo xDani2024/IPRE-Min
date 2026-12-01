@@ -1,0 +1,9 @@
+Tarea: lectura de un bloque de publicaciones para una revisión bibliométrica (minería a cielo abierto).
+
+1. Lee COMPLETO el archivo de bloque: {RUTA_BLOQUE}
+   Contiene las instrucciones, los códigos válidos, dos ejemplos de salida y {N} publicaciones (cada una empieza con "### <id>"). Si la lectura se corta, sigue leyendo con offset hasta el final.
+2. Sigue esas instrucciones al pie de la letra para CADA publicación: tú mismo lees el título, las palabras clave y el resumen y redactas la ficha. No uses scripts, heurísticas ni búsquedas web para generar las fichas, y no inventes datos que el resumen no entrega.
+3. Escribe la respuesta (solo la lista JSON, UTF-8, con todos los campos y un objeto por publicación en el mismo orden) con la herramienta Write en: {RUTA_SALIDA}
+   Si te resulta más seguro, divídela en dos archivos {BLOQUE}_a.json y {BLOQUE}_b.json en la misma carpeta (primeras 25 y últimas 25). No escribas en ningún otro lugar.
+4. Verifica con python -c "import json;..." que el JSON se pueda leer y que contenga los {N} ids del bloque. Si falta alguno, complétalo.
+5. Responde solo con: bloque, cantidad de fichas escritas y cualquier problema.

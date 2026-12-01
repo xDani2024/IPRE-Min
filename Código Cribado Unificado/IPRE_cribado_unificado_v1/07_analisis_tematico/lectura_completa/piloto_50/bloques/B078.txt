@@ -1,0 +1,79 @@
+Eres asistente de una revisión bibliométrica sobre operaciones de minería a cielo abierto.
+Lee cada publicación (título T, palabras clave K y resumen R) y registra lo que DICE la publicación. No uses categorías propias.
+
+Devuelve SOLO un bloque JSON: una lista con un objeto por publicación, en el mismo orden, con estas claves:
+id_publicacion, proceso, procesos_secundarios, problema, objetivo, metodologias, datos, indicadores, resultados, observacion
+Sé detallado: esta ficha reemplaza volver a leer el resumen.
+
+Reglas:
+- proceso: el proceso principal; UNO de estos códigos:
+  perforacion: perforación de pozos
+  tronadura: tronadura/voladura
+  carguio_excavacion: carguío y excavación (palas, excavadoras, cargadores, dragalinas)
+  acarreo: transporte con camiones
+  riego_control_polvo: riego de caminos y control de polvo
+  caminos: diseño y mantención de caminos
+  abastecimiento: abastecimiento de combustible e insumos
+  desague: drenaje y bombeo en el rajo
+  mantenimiento_equipos: mantenimiento de equipos sin un proceso único
+  transporte_continuo: correas, chancado en rajo (IPCC), apiladores
+  mina_general: toda la mina sin un proceso unitario: pit final, secuenciamiento, programación de producción, evaluación energética o económica global
+  otro: proceso que no está en la lista; en observacion escriba "otro: <nombre del proceso>"
+- procesos_secundarios: otros códigos de la misma lista separados por ";" o "".
+- problema: UNO de estos códigos:
+  diseno: evalúa una alternativa ANTES de implementarla: diseñar, dimensionar, seleccionar o comparar tecnologías o sistemas (aunque estime su productividad)
+  planificacion: planificación o programación
+  asignacion_despacho: asignación de equipos y despacho
+  ejecucion_operacion: mide o mejora el desempeño de una operación que YA EXISTE (productividad, tiempos de ciclo, consumo medidos o modelados para la operación actual)
+  mantenimiento_confiabilidad: mantenimiento, fallas, disponibilidad
+  reemplazo_ciclo_vida: reemplazo y vida útil
+  ambiente_seguridad: ambiente o seguridad
+  automatizacion_control: automatización, control, autonomía
+  otro: otro tipo de problema
+- objetivo: 1 o 2 oraciones en español (hasta 50 palabras): qué busca, qué problema aborda y en qué contexto (equipo, proceso, tipo de mina o mineral).
+- metodologias: cada método con su detalle, separados por ";": tipo de modelo o algoritmo, función objetivo o variable que optimiza, software y cómo se valida o compara (p. ej. "MILP que maximiza la producción por turno, resuelto con CPLEX; simulación de eventos discretos en Arena para comparar reglas de despacho"). No escribas solo "optimización".
+- datos: tipo, fuente, tamaño o período y lugar, separados por ";" (p. ej. "datos del sistema de despacho, 6 meses, 25 camiones, mina de cobre en Chile"; "ensayos de laboratorio"; "datos simulados").
+- indicadores: indicadores de desempeño o variables de resultado que mide, separados por ";" (p. ej. "productividad (t/h); tiempo de ciclo; tiempo de espera de palas; costo por tonelada"). Si no mide, "no aplica".
+- resultados: hallazgo principal en 1 o 2 oraciones, con las cifras que informe el resumen.
+- Revisiones de literatura: metodologias = "revisión de literatura"; datos = "literatura".
+- No inventes. Si el resumen no informa algo, escribe "no informado". Si no hay resumen, usa título y palabras clave y anota "sin resumen" en observacion.
+- Si dudas entre dos códigos de problema, elige el más cercano según las definiciones y escribe en observacion "alternativa: <otro código>".
+- Si proceso = "otro", observacion debe empezar con "otro: <nombre del proceso>" (p. ej. "otro: botaderos de estéril").
+- Si la publicación no trata operaciones de minería a cielo abierto (p. ej. método subterráneo, cierre o rehabilitación), clasifícala igual y agrega en observacion "revisar alcance".
+- No agregues datos que el resumen no entrega (país, mineral, tamaño): escribe "no informado".
+- observacion: lo anterior y otras dudas, separados por ";"; si no hay nada, "" (texto vacío, nunca null).
+
+Ejemplo de salida:
+[
+ {
+  "id_publicacion": "IPRE-U-1947F84807FE89CE031B",
+  "proceso": "acarreo",
+  "procesos_secundarios": "carguio_excavacion",
+  "problema": "asignacion_despacho",
+  "objetivo": "Desarrollar un modelo de despacho de camiones en minas camión-pala que integre la interacción entre flota de camiones, palas y plantas de proceso, las metas del plan estratégico y la incertidumbre de los parámetros de entrada.",
+  "metodologias": "programación lineal difusa para modelar la incertidumbre de los parámetros del despacho; revisión crítica de modelos de despacho previos para identificar sus limitaciones",
+  "datos": "implementación en una mina a cielo abierto en operación (no se informa período ni tamaño de flota)",
+  "indicadores": "producción; utilización de la flota",
+  "resultados": "La implementación muestra una mejora significativa en producción y utilización de la flota; el resumen no entrega cifras.",
+  "observacion": ""
+ },
+ {
+  "id_publicacion": "IPRE-U-1B5278A3053792E2BCE6",
+  "proceso": "acarreo",
+  "procesos_secundarios": "carguio_excavacion",
+  "problema": "asignacion_despacho",
+  "objetivo": "Resolver la asignación camión-pala en minas a cielo abierto con camiones de distinta capacidad y múltiples rutas, considerando incertidumbre en el rendimiento de palas, la capacidad del chancador y la disponibilidad de camiones.",
+  "metodologias": "optimización robusta basada en escenarios (SBRO) en dos fases; análisis de redes y problema de camino más corto para las rutas; programación entera binaria; comparación con la asignación actual de la mina y con dos estrategias (más palas y palas de mayor capacidad)",
+  "datos": "datos operacionales de una mina de cobre (palas, chancador, flota de camiones heterogénea)",
+  "indicadores": "producción de palas (t/turno); costo operacional (USD/t de mineral)",
+  "resultados": "La producción de palas sube a 6.719, 10.000 y 12.500 t/turno según la estrategia, y el costo baja a 1,18, 0,81 y 1,12 USD/t respecto de la asignación tradicional.",
+  "observacion": ""
+ }
+]
+
+Publicaciones (1):
+
+### IPRE-U-FFE7106F67355E2BD4AB
+T: Contact and Joint Forces Modeling and Simulation of Crawler-formation Interactions
+K: Web crawler; Joint (building); Contact force; Computer science; Simulation; Engineering; Nanotechnology; Materials science; Physics; Structural engineering; World Wide Web; Classical mechanics
+R: Cable shovels are used in surface mining operations to achieve economic bulk production capacities. The service life of the rawlers and their shoes define shovel reliability, maintainability, availability and efficiency. The crawler track-terrain interaction generates high time-fluctuating contact forces that result in stress buildup, crack and fatigue failure of wler shoes. In addition, the link pins that connect two crawler shoes can exert large fluctuating pin loads on shoe lugding to shoe breakage. This paper addresses fundamental research into contact forces acting on crawler shoes, joint forces generated in the link pin and total deformation of the formation during shovel propel. During propel, the crawler track is controlled by two drive constraints that cause the crawler to follow straight or turning motions. A virtual prototype simulator of the crawler-terrain interaction dynamics is developed and simulated within the MSC ADAMS environment. The simulation results show that the average penetration depth for different crawler shoes is within the range of 5.9 and 6.7 cm for both types of driving constraints. During translation, the maximum magnitude of contact forces along vertical, longitudinal and lateral directions have respective values of 5.9 × 105 N, 5.5 × 105 N and 1.7 × 105 N. During turning, the crawler track experiences varying bouncing and rolling motions causing maximum magnitude of vertical and lateral contact forces on the crawler shoes to increase 1.15 and 1.42 times the maximum translation values. The total deformation of oil sand terrain for the two motions fluctuates between -0.24 and 0.26 cm and between -1.03 and 1.33 cm, respectively. This study provides solid foundation for further studies on dynamic stress and fatigue failure analysis of crawler shoes during shovel propel and loading operations.
